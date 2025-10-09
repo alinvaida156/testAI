@@ -62,54 +62,6 @@ var summaries = new[]
     "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
 };
 
-app.MapGet("/weatherforecast", () =>
-{
-    var forecast =  Enumerable.Range(1, 5).Select(index =>
-        new WeatherForecast
-        (
-            DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-            Random.Shared.Next(-20, 55),
-            summaries[Random.Shared.Next(summaries.Length)]
-        ))
-        .ToArray();
-    return forecast;
-})
-.WithName("GetWeatherForecast")
-.WithOpenApi();
-
-// Endpoint to generate JWT token
-app.MapPost("/token", (UserCredentials creds) =>
-{
-    // Dummy user validation
-    if (creds.Username == "user" && creds.Password == "password")
-    {
-        var claims = new[]
-        {
-            new System.Security.Claims.Claim(System.Security.Claims.ClaimTypes.Name, creds.Username)
-        };
-    var key = new Microsoft.IdentityModel.Tokens.SymmetricSecurityKey(System.Text.Encoding.UTF8.GetBytes("super_secret_key_12345678901234567890123456789012"));
-        var credsJwt = new Microsoft.IdentityModel.Tokens.SigningCredentials(key, Microsoft.IdentityModel.Tokens.SecurityAlgorithms.HmacSha256);
-        var token = new System.IdentityModel.Tokens.Jwt.JwtSecurityToken(
-            claims: claims,
-            expires: DateTime.Now.AddMinutes(30),
-            signingCredentials: credsJwt
-        );
-        var jwt = new System.IdentityModel.Tokens.Jwt.JwtSecurityTokenHandler().WriteToken(token);
-        return Results.Ok(new { token = jwt });
-    }
-    return Results.Unauthorized();
-})
-.WithName("GenerateToken")
-.WithOpenApi();
-
-// Protected endpoint
-app.MapGet("/secure-data", () =>
-{
-    return Results.Ok(new { message = "This is protected data!" });
-})
-.RequireAuthorization()
-.WithName("GetSecureData")
-.WithOpenApi();
 
 app.Run();
 
