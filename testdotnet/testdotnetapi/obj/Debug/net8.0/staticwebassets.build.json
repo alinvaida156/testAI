@@ -1,0 +1,12 @@
+{
+  "Version": 1,
+  "Hash": "HxcVLQ0A/ipEAY7T90Q7aADkzKDkIro9jjIgS/5ryVY=",
+  "Source": "testdotnetapi",
+  "BasePath": "_content/testdotnetapi",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": [],
+  "Endpoints": []
+}
